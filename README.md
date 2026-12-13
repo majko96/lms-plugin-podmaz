@@ -59,12 +59,6 @@ New versions then show up as updates in *Manage Plugins*.
 writes its SHA1 into `public.xml`, commits, tags, pushes and creates the GitHub
 release (needs the GitHub CLI `gh`).
 
-## If the website changes
-
-All parsing of podmaz.sk lives in `src/API.pm` (regular expressions on the HTML of
-the list, category and podcast pages). If lists come back empty after a Podmaz
-redesign, that is the place to look.
-
 ## License
 
 Released under the GNU General Public License v2 (GPLv2). Podcast content belongs to its authors.
