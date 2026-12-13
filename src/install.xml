@@ -1,0 +1,16 @@
+<?xml version='1.0' standalone='yes'?>
+<extensions>
+  <module>Plugins::Podmaz::Plugin</module>
+  <description>PLUGIN_PODMAZ_DESC</description>
+  <creator>majko96</creator>
+  <version>1.0.0</version>
+  <defaultState>enabled</defaultState>
+  <icon>plugins/Podmaz/html/images/icon_svg.png</icon>
+  <iconsvg>plugins/Podmaz/html/images/icon.svg</iconsvg>
+  <targetApplication>
+    <maxVersion>*</maxVersion>
+    <minVersion>8.0</minVersion>
+    <id>SlimServer</id>
+  </targetApplication>
+  <name>PLUGIN_PODMAZ</name>
+</extensions>

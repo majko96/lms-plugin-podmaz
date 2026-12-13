@@ -1,0 +1,94 @@
+PLUGIN_PODMAZ
+	EN	Podmaz
+	CS	Podmaz
+	SK	Podmaz
+
+PLUGIN_PODMAZ_DESC
+	EN	Slovak and Czech podcasts from podmaz.sk (unofficial)
+	CS	Slovenské a české podcasty z podmaz.sk (neoficiální)
+	SK	Slovenské a české podcasty z podmaz.sk (neoficiálny)
+
+PLUGIN_PODMAZ_SEARCH
+	EN	Search podcasts
+	CS	Hledat podcasty
+	SK	Hľadať podcasty
+
+PLUGIN_PODMAZ_SUBSCRIPTIONS
+	EN	Favourite podcasts
+	CS	Oblíbené podcasty
+	SK	Obľúbené podcasty
+
+PLUGIN_PODMAZ_LATEST_EPISODES
+	EN	New episodes
+	CS	Nové epizody
+	SK	Nové epizódy
+
+PLUGIN_PODMAZ_NO_SUBSCRIPTIONS
+	EN	No favourite podcasts yet. Open a podcast and choose "Add to favourites".
+	CS	Zatím nemáte oblíbené podcasty. Otevřete podcast a zvolte „Přidat do oblíbených“.
+	SK	Zatiaľ nemáte obľúbené podcasty. Otvorte podcast a zvoľte „Pridať do obľúbených“.
+
+PLUGIN_PODMAZ_SUBSCRIBE
+	EN	Add to favourites
+	CS	Přidat do oblíbených
+	SK	Pridať do obľúbených
+
+PLUGIN_PODMAZ_UNSUBSCRIBE
+	EN	Remove from favourites
+	CS	Odebrat z oblíbených
+	SK	Odobrať z obľúbených
+
+PLUGIN_PODMAZ_SUBSCRIBED
+	EN	%s added to favourites
+	CS	%s přidán do oblíbených
+	SK	%s pridaný do obľúbených
+
+PLUGIN_PODMAZ_UNSUBSCRIBED
+	EN	%s removed from favourites
+	CS	%s odebrán z oblíbených
+	SK	%s odobratý z obľúbených
+
+PLUGIN_PODMAZ_TOP
+	EN	Top podcasts
+	CS	Top podcasty
+	SK	Top podcasty
+
+PLUGIN_PODMAZ_POPULAR
+	EN	Most listened
+	CS	Nejposlouchanější
+	SK	Najpočúvanejšie
+
+PLUGIN_PODMAZ_NEWEST
+	EN	Newest
+	CS	Nejnovější
+	SK	Najnovšie
+
+PLUGIN_PODMAZ_CATEGORIES
+	EN	Categories
+	CS	Kategorie
+	SK	Kategórie
+
+PLUGIN_PODMAZ_ALL_IN_CATEGORY
+	EN	All podcasts in category
+	CS	Všechny podcasty v kategorii
+	SK	Všetky podcasty v kategórii
+
+PLUGIN_PODMAZ_MORE
+	EN	More: %s–%s of ~%s →
+	CS	Další: %s–%s z ~%s →
+	SK	Ďalšie: %s–%s z ~%s →
+
+PLUGIN_PODMAZ_ERROR
+	EN	Podmaz is not responding, please try again later.
+	CS	Podmaz neodpovídá, zkuste to prosím později.
+	SK	Podmaz neodpovedá, skúste to prosím neskôr.
+
+PLUGIN_PODMAZ_EMPTY
+	EN	Nothing found
+	CS	Nic nenalezeno
+	SK	Nič sa nenašlo
+
+PLUGIN_PODMAZ_NO_RSS
+	EN	This podcast has no RSS feed, it cannot be played.
+	CS	Tento podcast nemá RSS feed, nelze ho přehrát.
+	SK	Tento podcast nemá RSS feed, nedá sa prehrať.
