@@ -8,7 +8,7 @@
       <desc lang="EN">Unofficial plugin for Slovak and Czech podcasts from podmaz.sk</desc>
       <url>https://github.com/majko96/lms-plugin-podmaz/releases/download/1.0.0/Podmaz-1.0.0.zip</url>
       <link>https://github.com/majko96/lms-plugin-podmaz</link>
-      <sha></sha>
+      <sha>7f7058eb73d84f092b8768ab233ea39597252bc4</sha>
       <creator>majko96</creator>
     </plugin>
   </plugins>
