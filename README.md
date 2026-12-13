@@ -10,10 +10,8 @@ by or sponsored by Podmaz or Bauer Media Slovakia. "Podmaz" and its logo are
 trademarks of their respective owners and are used here only to describe the
 service this plugin works with.
 
-Podmaz has no public API - the plugin reads the public podmaz.sk web pages, and
-episodes are streamed directly from each podcast's public RSS feed. It may stop
-working at any time if Podmaz changes its website. All podcasts belong to their
-authors; please use the plugin for personal listening only, in line with the
+Episodes are streamed directly from each podcast's public RSS feed. All podcasts
+belong to their authors; please use the plugin for personal listening only, in line with the
 [Podmaz terms of use](https://podmaz.sk/vseobecne-podmienky-pouzivania-webovych-stranok).
 
 ## Features
