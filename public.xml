@@ -1,0 +1,15 @@
+<extensions>
+  <details>
+    <title lang="EN">Podmaz</title>
+  </details>
+  <plugins>
+    <plugin name="Podmaz" version="1.0.0" minTarget="8.0" maxTarget="*">
+      <title lang="EN">Podmaz</title>
+      <desc lang="EN">Unofficial plugin for Slovak and Czech podcasts from podmaz.sk</desc>
+      <url>https://github.com/majko96/lms-plugin-podmaz/releases/download/1.0.0/Podmaz-1.0.0.zip</url>
+      <link>https://github.com/majko96/lms-plugin-podmaz</link>
+      <sha></sha>
+      <creator>majko96</creator>
+    </plugin>
+  </plugins>
+</extensions>

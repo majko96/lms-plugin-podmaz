@@ -30,13 +30,34 @@ Long lists are shown 100 podcasts at a time, with a "More" item at the end.
 
 ## Installation
 
+Requires LMS 8.0 or newer.
+
+### From the repository URL (recommended)
+
+1. In the LMS web interface open *Settings → Manage Plugins*.
+2. At the bottom of the page, under *Additional Repositories*, add
+
+   ```
+   https://raw.githubusercontent.com/majko96/lms-plugin-podmaz/main/public.xml
+   ```
+
+3. Click *Apply*, then find **Podmaz** in the list of plugins, tick it and click *Apply* again.
+4. Restart LMS when asked. Podmaz appears under *Apps* (or *Radio*, depending on your interface).
+
+New versions then show up as updates in *Manage Plugins*.
+
+### Manually
+
 1. Copy the contents of `src/` into a `Plugins/Podmaz` folder in your LMS data
    directory (for example `/var/lib/squeezeboxserver/Plugins/Podmaz` on Debian
    or Raspberry Pi OS). The folder must be named `Podmaz`.
 2. Restart LMS.
-3. Find **Podmaz** under *Apps* (or *Radio*, depending on your interface).
 
-Requires LMS 8.0 or newer.
+## Releasing
+
+`./release.sh <version>` sets the version, builds `dist/Podmaz-<version>.zip`,
+writes its SHA1 into `public.xml`, commits, tags, pushes and creates the GitHub
+release (needs the GitHub CLI `gh`).
 
 ## If the website changes
 
