@@ -26,6 +26,7 @@ use constant CHUNK_PAGES    => 4;      # 4 pages of 25 = 100 podcasts per level
 use constant LATEST_MAX     => 100;    # episodes shown in "New episodes"
 use constant LATEST_PER_POD => 20;     # newest episodes taken from each subscription
 use constant COVER_TTL      => 30 * 86400;
+use constant EPISODE_CHUNK  => 100;    # episodes per level of a podcast
 
 my $cache = Slim::Utils::Cache->new();
 
@@ -365,49 +366,57 @@ sub _cliFavouriteToggle {
 
 # ------------------------------------------------------------------ episodes
 
+# Episodes in chunks of EPISODE_CHUNK, followed by an "Older episodes" item.
+# Material requests whole lists at once, so a feed with thousands of episodes
+# would otherwise be sent in one go. The feed itself is cached (FEED_TTL), so
+# opening the next chunk doesn't download it again.
 sub podcastHandler {
 	my ($client, $cb, $args, $pt) = @_;
-	my $index    = $args->{index} || 0;
-	my $quantity = $args->{quantity} || 100;
+	my $offset = $pt->{offset} || 0;
 
 	Plugins::Podmaz::API->podcast($pt->{slug}, sub {
 		my $podcast = shift or return $cb->(_error($client));
 		$podcast = { %$podcast };    # don't modify the cached copy
 
-		my $finish = sub {
-			my ($feed, @episodes) = @_;
-			_rememberCover($podcast, $feed);
+		my $text = sub { $cb->({ items => [{ name => cstring($client, shift), type => 'text' }] }) };
 
-			my $subscribed = _isSubscribed($podcast->{slug});
-			my @items = ({
-				name        => cstring($client, $subscribed ? 'PLUGIN_PODMAZ_UNSUBSCRIBE' : 'PLUGIN_PODMAZ_SUBSCRIBE'),
-				type        => 'link',
-				url         => \&toggleSubscription,
-				passthrough => [{ podcast => $podcast }],
-				nextWindow  => 'refresh',
-				image       => ICON,
-			}, @episodes);
-
-			my $end = min($index + $quantity, scalar @items) - 1;
-			$cb->({
-				items  => [ @items[ min($index, scalar @items) .. $end ] ],
-				offset => $index,
-				total  => scalar @items,
-			});
-		};
-
-		unless ($podcast->{rss}) {
-			return $finish->(undef, { name => cstring($client, 'PLUGIN_PODMAZ_NO_RSS'), type => 'text' });
-		}
+		return $text->('PLUGIN_PODMAZ_NO_RSS') unless $podcast->{rss};
 
 		Plugins::Podmaz::API->episodes($podcast->{rss}, sub {
-			my $feed = shift;
-			return $finish->(undef, { name => cstring($client, 'PLUGIN_PODMAZ_ERROR'), type => 'text' }) unless $feed;
-
+			my $feed = shift or return $text->('PLUGIN_PODMAZ_ERROR');
 			_rememberCover($podcast, $feed);
-			my @episodes = map { _episodeItem($_, $podcast, $feed) } @{ $feed->{items} || [] };
-			@episodes = ({ name => cstring($client, 'PLUGIN_PODMAZ_EMPTY'), type => 'text' }) unless @episodes;
-			$finish->($feed, @episodes);
+
+			my @all   = grep { $_->{enclosure} && $_->{enclosure}{url} } @{ $feed->{items} || [] };
+			my $total = @all;
+			my $last  = min($offset + EPISODE_CHUNK, $total) - 1;
+			my @items = map { _episodeItem($_, $podcast, $feed) } @all[ $offset .. $last ];
+
+			# The add/remove item belongs to the first chunk only
+			unless ($offset) {
+				my $subscribed = _isSubscribed($podcast->{slug});
+				unshift @items, {
+					name        => cstring($client, $subscribed ? 'PLUGIN_PODMAZ_UNSUBSCRIBE' : 'PLUGIN_PODMAZ_SUBSCRIBE'),
+					type        => 'link',
+					url         => \&toggleSubscription,
+					passthrough => [{ podcast => $podcast }],
+					nextWindow  => 'refresh',
+					image       => ICON,
+				};
+				push @items, { name => cstring($client, 'PLUGIN_PODMAZ_EMPTY'), type => 'text' } unless $total;
+			}
+
+			my $next = $offset + EPISODE_CHUNK;
+			if ($next < $total) {
+				push @items, {
+					name        => cstring($client, 'PLUGIN_PODMAZ_OLDER', $next + 1, min($next + EPISODE_CHUNK, $total), $total),
+					type        => 'link',
+					url         => \&podcastHandler,
+					passthrough => [{ slug => $podcast->{slug}, offset => $next }],
+					image       => ICON,
+				};
+			}
+
+			$cb->({ items => \@items });
 		});
 	});
 }

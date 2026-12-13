@@ -83,6 +83,11 @@ PLUGIN_PODMAZ_ERROR
 	CS	Podmaz neodpovídá, zkuste to prosím později.
 	SK	Podmaz neodpovedá, skúste to prosím neskôr.
 
+PLUGIN_PODMAZ_OLDER
+	EN	Older episodes: %s–%s of %s →
+	CS	Starší epizody: %s–%s z %s →
+	SK	Staršie epizódy: %s–%s z %s →
+
 PLUGIN_PODMAZ_EMPTY
 	EN	Nothing found
 	CS	Nic nenalezeno
